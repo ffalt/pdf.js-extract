@@ -1,6 +1,6 @@
 # Changelog
 
-## unreleased
+## 1.0.2 (2026/12/11)
 
 * security: strip directory components from attachment filenames to prevent path traversal when writing attachments to disk (reported by Zachariah Mithani, AploSec)
 
