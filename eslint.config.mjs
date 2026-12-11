@@ -5,7 +5,7 @@ import { defineConfig } from "eslint/config";
 
 export default defineConfig([
 	{
-		ignores: ["lib/pdfjs/**"]
+		ignores: ["lib/pdfjs/**", "local"]
 	},
 	{
 		files: ["**/*.{js,mjs,cjs}"],
