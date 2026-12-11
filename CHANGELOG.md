@@ -1,5 +1,9 @@
 # Changelog
 
+## unreleased
+
+* security: strip directory components from attachment filenames to prevent path traversal when writing attachments to disk (reported by Zachariah Mithani, AploSec)
+
 ## 1.0.1 (2026/04/19)
 
 * fix: support windows path delimiters

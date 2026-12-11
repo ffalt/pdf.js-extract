@@ -78,7 +78,7 @@ declare module "pdf.js-extract" {
   }
 
   export interface PDFExtractAttachment {
-    filename?: string;
+    filename?: string; // file name from the PDF with all directory components removed, untrusted input
     description?: string;
     base64data?: string;
   }

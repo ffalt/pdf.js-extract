@@ -171,19 +171,27 @@ data.pages.forEach((page) => {
 ```javascript
 import { PDFExtract } from 'pdf.js-extract';
 import fs from 'node:fs';
+import path from 'node:path';
 const pdfExtract = new PDFExtract();
 const data = await pdfExtract.extract('document.pdf', { includeAttachments: true });
+const outDir = fs.mkdtempSync('attachments-');
 
 if (data.attachments) {
-  data.attachments.forEach(att => {
+  data.attachments.forEach((att, index) => {
     if (att.base64data) {
       const buffer = Buffer.from(att.base64data, 'base64');
-      fs.writeFileSync(att.filename || 'attachment.bin', buffer);
-      console.log(`Saved ${att.filename} (${buffer.length} bytes)`);
+      const file = path.join(outDir, `${index}-${att.filename}`);
+      fs.writeFileSync(file, buffer, { flag: 'wx' });
+      console.log(`Saved ${file} (${buffer.length} bytes)`);
     }
   });
 }
 ```
+
+> [!WARNING]
+> Attachment filenames come from the PDF and are untrusted input.
+> The library strips directory components, but a name can still collide with existing files or be misleading.
+> Write attachments into a dedicated directory and never overwrite existing files.
 
 ### Extract Images
 
