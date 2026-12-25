@@ -1,5 +1,12 @@
 # Changelog
 
+## unreleased
+
+## 1.0.3 (2026/12/25)
+
+* security: sanitize filenames of file attachment annotations the same way as attachment filenames (reported by Malak Ayyash - CyStack RedTeam)
+* security: sanitize filenames of attachments referenced by link annotations
+
 ## 1.0.2 (2026/12/11)
 
 * security: strip directory components from attachment filenames to prevent path traversal when writing attachments to disk (reported by Zachariah Mithani, AploSec)
